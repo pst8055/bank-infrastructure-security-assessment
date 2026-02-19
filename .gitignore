@@ -1,0 +1,32 @@
+# ─── Sensitive Data (NEVER commit) ───
+*.docx
+*.pdf
+
+# Raw exports
+*.csv
+*.json
+!package.json
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Claude Code
+.claude/

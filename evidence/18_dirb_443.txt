@@ -1,0 +1,75 @@
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/18_dirb_443.txt
+START_TIME: Thu Feb 12 20:27:48 2026
+URL_BASE: https://10.0.0.1:443/
+WORDLIST_FILES: /usr/share/wordlists/dirb/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+
+(!) FATAL: Error opening wordlist file: /usr/share/wordlists/dirb/common.txt
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/18_dirb_443.txt
+START_TIME: Thu Feb 12 20:33:55 2026
+URL_BASE: https://10.0.0.1:443/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+GENERATED WORDS: 4612
+
+---- Scanning URL: https://10.0.0.1:443/ ----
+==> DIRECTORY: https://10.0.0.1:443/~adm/
+==> DIRECTORY: https://10.0.0.1:443/~admin/
+==> DIRECTORY: https://10.0.0.1:443/~administrator/
+==> DIRECTORY: https://10.0.0.1:443/~amanda/
+==> DIRECTORY: https://10.0.0.1:443/~apache/
+==> DIRECTORY: https://10.0.0.1:443/~bin/
+==> DIRECTORY: https://10.0.0.1:443/~ftp/
+==> DIRECTORY: https://10.0.0.1:443/~guest/
+==> DIRECTORY: https://10.0.0.1:443/~http/
+==> DIRECTORY: https://10.0.0.1:443/~httpd/
+==> DIRECTORY: https://10.0.0.1:443/~log/
+==> DIRECTORY: https://10.0.0.1:443/~logs/
+==> DIRECTORY: https://10.0.0.1:443/~lp/
+==> DIRECTORY: https://10.0.0.1:443/~mail/
+==> DIRECTORY: https://10.0.0.1:443/~nobody/
+==> DIRECTORY: https://10.0.0.1:443/~operator/
+==> DIRECTORY: https://10.0.0.1:443/~root/
+==> DIRECTORY: https://10.0.0.1:443/~sys/
+==> DIRECTORY: https://10.0.0.1:443/~sysadm/
+==> DIRECTORY: https://10.0.0.1:443/~sysadmin/
+==> DIRECTORY: https://10.0.0.1:443/~test/
+==> DIRECTORY: https://10.0.0.1:443/~tmp/
+==> DIRECTORY: https://10.0.0.1:443/~user/
+==> DIRECTORY: https://10.0.0.1:443/~webmaster/
+==> DIRECTORY: https://10.0.0.1:443/~www/
+==> DIRECTORY: https://10.0.0.1:443/bandwidth/
+==> DIRECTORY: https://10.0.0.1:443/cgi-bin/
++ https://10.0.0.1:443/cgi-bin/ (CODE:403|SIZE:1242)
+==> DIRECTORY: https://10.0.0.1:443/cgi-sys/
++ https://10.0.0.1:443/controlpanel (CODE:200|SIZE:34698)
++ https://10.0.0.1:443/cpanel (CODE:200|SIZE:34698)
+==> DIRECTORY: https://10.0.0.1:443/java-sys/
+==> DIRECTORY: https://10.0.0.1:443/mailman/
+==> DIRECTORY: https://10.0.0.1:443/pipermail/
++ https://10.0.0.1:443/webmail (CODE:200|SIZE:34703)
++ https://10.0.0.1:443/xmlrpc.php (CODE:301|SIZE:795)
+
+-----------------
+END_TIME: Thu Feb 12 20:58:45 2026
+DOWNLOADED: 4612 - FOUND: 5

@@ -1,0 +1,41 @@
+============================================================
+EVIDENCE 05: SMTP SERVICE BANNER
+Date: 2026-02-12 12:04:51 UTC
+Method: Python socket SSL connection to port 465
+============================================================
+
+=== TARGET BANK (mail.targetbank.example.com) ===
+Banner:
+220-vps.hostingmsp.example.com ESMTP Exim 4.99.1 #2 Thu, 12 Feb 2026 23:04:56 +1100 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+EHLO Capabilities:
+250-vps.hostingmsp.example.com Hello scanner.local [[SCANNER_IP]]
+250-SIZE 78643200
+250-LIMITS MAILMAX=1000 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+=== [CO-HOSTED_BANK_1] ([cohosted1].example.com) ===
+Banner:
+220-vps.hostingmsp.example.com ESMTP Exim 4.99.1 #2 Thu, 12 Feb 2026 23:04:59 +1100 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+EHLO Capabilities:
+250-vps.hostingmsp.example.com Hello scanner.local [[SCANNER_IP]]
+250-SIZE 78643200
+250-LIMITS MAILMAX=1000 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[FINDING] Both banks return identical SMTP banner from vps.hostingmsp.example.com
+[FINDING] Same Exim 4.99.1 instance serves both banks
+[FINDING] RCPTMAX=50000 allows mass email sending

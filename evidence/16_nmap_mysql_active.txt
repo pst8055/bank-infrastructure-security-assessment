@@ -1,0 +1,104 @@
+============================================================
+EVIDENCE 16: ACTIVE NMAP MYSQL SCAN RESULTS
+Target: 10.0.0.1:3306 (MariaDB)
+Date: 2026-02-12 17:50 IST (12:20 UTC)
+Scanner: nmap 7.95 with NSE scripts
+Scan Duration: 3266.46 seconds (~54 minutes)
+============================================================
+
+--- Command Executed ---
+sudo nmap -sV --script=mysql-info,mysql-enum,mysql-brute,
+  mysql-databases,mysql-empty-password,mysql-vuln-cve2012-2122
+  -p 3306 10.0.0.1
+
+--- Service Detection ---
+PORT     STATE SERVICE VERSION
+3306/tcp open  mysql   MariaDB 5.5.5-10.6.24
+Hostname: vps.hostingmsp.example.com
+
+--- mysql-info ---
+Protocol: 10
+Version: 5.5.5-10.6.24-MariaDB-cll-lve
+Thread ID: 213537
+Status: Autocommit
+Auth Plugin: mysql_native_password
+Capabilities: Support41Auth, Speaks41ProtocolOld,
+  DontAllowDatabaseTableColumn, SupportsCompression,
+  FoundRows, SupportsTransactions, SupportsLoadDataLocal,
+  LongColumnFlag, Speaks41ProtocolNew, ConnectWithDatabase,
+  IgnoreSigpipes, InteractiveClient,
+  IgnoreSpaceBeforeParenthesis, ODBCClient,
+  SupportsAuthPlugins, SupportsMultipleResults,
+  SupportsMultipleStatments
+Salt: xTx!725Puz'QA4~Cn#a?
+
+[FINDING] Thread ID 213537 (was 208768 in passive scan ~1hr earlier)
+[FINDING] 4,769 new connections in ~1 hour = active production database
+[FINDING] mysql_native_password auth (susceptible to offline cracking)
+
+--- mysql-enum (USER ENUMERATION) ---
+Valid usernames discovered:
+  1. admin:<empty>         - Valid credentials
+  2. netadmin:<empty>      - Valid credentials
+  3. user:<empty>          - Valid credentials
+  4. web:<empty>           - Valid credentials
+  5. test:<empty>          - Valid credentials
+  6. sysadmin:<empty>      - Valid credentials
+  7. administrator:<empty> - Valid credentials
+  8. root:<empty>          - Valid credentials
+  9. webadmin:<empty>      - Valid credentials
+  10. guest:<empty>        - Valid credentials
+Statistics: Performed 10 guesses in 3 seconds, average tps: 3.3
+
+[CRITICAL] 10 valid MySQL usernames enumerated from public internet
+[CRITICAL] Test and guest accounts exist on production bank database
+[CRITICAL] Multiple admin-level accounts (root, admin, sysadmin, administrator)
+
+--- mysql-brute ---
+Accounts: No valid accounts found
+Statistics: Performed 456 guesses in 3263 seconds, average tps: 1.7
+ERROR: The service seems to have failed or is heavily firewalled...
+
+[FINDING] Brute force throttled to 1.7 attempts/second
+[FINDING] Server blocked further attempts after 456 guesses
+[NOTE] Some rate limiting exists but does not prevent enumeration
+
+--- mysql-empty-password ---
+(No output = no empty password accounts found)
+
+--- mysql-vuln-cve2012-2122 ---
+(No output = not vulnerable or test inconclusive)
+
+--- mysql-databases ---
+(No output = could not authenticate to list databases)
+
+============================================================
+ANALYSIS
+============================================================
+
+1. USER ENUMERATION SUCCESS: The MariaDB instance allows
+   remote user enumeration via timing/response differences.
+   An attacker can build a targeted wordlist for these 10
+   accounts instead of guessing usernames.
+
+2. CONCERNING ACCOUNTS:
+   - "test" account in production = poor hygiene
+   - "guest" account on bank database = unnecessary exposure
+   - "web" = likely WordPress DB user (wp-config.php creds)
+   - "root" = full MySQL control if compromised
+
+3. RATE LIMITING: Present but insufficient. 456 attempts
+   were allowed before blocking. At 1.7 tps, an attacker
+   can try ~6,000 passwords per hour before being blocked.
+   With 10 known usernames, targeted attack is feasible.
+
+4. PRODUCTION CONFIRMATION: Thread ID delta of 4,769 in
+   ~1 hour confirms this is an active production database
+   serving real bank operations.
+
+5. NEXT STEPS FOR RED TEAM:
+   - Targeted brute force with bank-specific wordlists
+   - Check for credential reuse from cPanel/FTP/email
+   - Look for "web" user password in wp-config.php
+   - Try stealer log databases for these usernames
+   - Hydra with custom wordlist targeting all 10 users

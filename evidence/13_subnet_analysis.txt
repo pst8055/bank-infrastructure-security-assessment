@@ -1,0 +1,23 @@
+============================================================
+EVIDENCE 13: /29 SUBNET ANALYSIS (10.0.0.0/29)
+Date: 2026-02-12 12:07:19 UTC
+============================================================
+
+--- Reverse DNS ---
+  10.0.0.6 -> [REDACTED].static.[datacenter].com.
+  10.0.0.8 -> [REDACTED].static.[datacenter].com.
+  10.0.0.1 -> vps.hostingmsp.example.com.
+  10.0.0.2 -> ns1.vps.hostingmsp.example.com.
+  10.0.0.3 -> ns2.vps.hostingmsp.example.com.
+  10.0.0.4 -> [REDACTED].static.[datacenter].com.
+  10.0.0.5 -> [REDACTED].static.[datacenter].com.
+  10.0.0.7 -> [REDACTED].static.[datacenter].com.
+
+--- WHM Exposure Across Subnet ---
+  10.0.0.1:2087 (WHM) -> HTTP 200
+  10.0.0.2:2087 (WHM) -> HTTP 200
+  10.0.0.3:2087 (WHM) -> HTTP 200
+  10.0.0.4:2087 (WHM) -> HTTP 200
+
+[FINDING] WHM is accessible on 4 out of 8 IPs in the subnet
+[FINDING] Entire /29 is managed by [HOSTING_MSP]

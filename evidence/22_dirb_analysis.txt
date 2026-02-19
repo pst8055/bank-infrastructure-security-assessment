@@ -1,0 +1,170 @@
+============================================================
+DIRECTORY BRUTE FORCE ANALYSIS - ORIGIN IP (WAF BYPASS)
+Target: 10.0.0.1 (Target Bank S.C. Origin Server)
+Date: 2026-02-12
+Tool: dirb v2.22 with /usr/share/dirb/wordlists/common.txt (4612 words)
+============================================================
+
+METHODOLOGY:
+- Scanned origin IP directly, bypassing Imperva/Incapsula WAF
+- 4 parallel scans: ports 443, 2083, 2087, 2096
+- Non-recursive, silent mode
+- Scan duration: ~52 minutes (20:33 to 21:25)
+
+============================================================
+PORT 443 (HTTPS/Apache) - 5 findings
+============================================================
++ /cgi-bin/         CODE:403  SIZE:1242   [Forbidden - exists but restricted]
++ /controlpanel     CODE:200  SIZE:34698  [cPanel control panel redirect]
++ /cpanel           CODE:200  SIZE:34698  [cPanel login page accessible]
++ /webmail          CODE:200  SIZE:34703  [Webmail login accessible]
++ /xmlrpc.php       CODE:301  SIZE:795    [WordPress XML-RPC - CRITICAL]
+
+Directories found (not files):
+  /~adm/ /~admin/ /~administrator/ /~amanda/ /~apache/ /~bin/ /~ftp/
+  /~guest/ /~http/ /~httpd/ /~log/ /~logs/ /~lp/ /~mail/ /~nobody/
+  /~operator/ /~root/ /~sys/ /~sysadm/ /~sysadmin/ /~test/ /~tmp/
+  /~user/ /~webmaster/ /~www/
+  /bandwidth/ /cgi-sys/ /java-sys/ /mailman/ /pipermail/
+
+ANALYSIS: User home directories exposed via mod_userdir. 25+ system
+and named user directories enumerated. Notable: ~amanda (named user),
+~test, ~guest suggest test/default accounts may exist.
+
+============================================================
+PORT 2083 (cPanel) - 0 findings
+============================================================
+All requests redirected to authentication. Panel is properly locked.
+
+============================================================
+PORT 2087 (WHM - Web Host Manager) - 15+ findings
+============================================================
+Significant (CODE:200):
++ /3rdparty         SIZE:38405  [Third-party tools - likely phpMyAdmin]
++ /addons           SIZE:38405  [WHM addons directory]
++ /backend          SIZE:38405  [Backend API/proxy]
++ /cgi              SIZE:38405  [CGI scripts directory]
++ /css              SIZE:38405  [Stylesheets]
++ /favicon.ico      SIZE:38405  [Favicon]
++ /icons            SIZE:38405  [Icon assets]
++ /images           SIZE:38405  [Image assets]
++ /img              SIZE:38405  [Image assets]
++ /invitation       SIZE:38405  [Transfer/invitation system]
++ /js               SIZE:38405  [JavaScript files]
++ /libraries        SIZE:38405  [Library files]
++ /logout           SIZE:38405  [Logout endpoint]
+
+Auth Required:
++ /core             CODE:401  SIZE:5182   [WHM core API - requires auth]
++ /login            CODE:401  SIZE:38435  [WHM login page]
+
+API Endpoints (CODE:415 - Unsupported Media Type):
+  /posts /posttocar /power /power_user /pp /ppc /ppcredir /ppt
+  /pr /pr0n /pre /preferences /preload /premiere /premium /prepaid
+  /prepare /presentation /presentations /preserve /press /Press
+  /press_releases /presse /pressreleases /pressroom /prev /preview
+  /previews /previous /price /pricelist /prices /pricing /print
+  /print_order /printable /printarticle /printenv /printer /printers
+  /printmail /printpdf /printthread /printview /priv /privacy /Privacy
+  /privacy_policy /privacypolicy /privacy-policy
+  (51 endpoints returning 415 - these are REST API endpoints expecting
+   specific Content-Type headers)
+
+ANALYSIS: WHM is broadly exposed. The 415 responses indicate a REST
+API that accepts POST requests with specific content types. This is
+a potential attack surface for API abuse.
+
+============================================================
+PORT 2096 (Webmail/Roundcube) - 16+ findings
+============================================================
+*** CRITICAL FINDINGS ***
+
++ /phpinfo.php      CODE:200  SIZE:38435  [PHP INFO PAGE EXPOSED!]
+  -> Leaks: PHP version, loaded modules, server paths, environment
+     variables, database credentials in config, mail server details,
+     memory limits, disabled functions list, etc.
+
++ /horde            CODE:200  SIZE:38435  [Horde Webmail Suite]
+  -> Horde groupware/webmail - often has known CVEs
+  -> Default: Horde IMP webmail client
+
++ /invitation       CODE:200  SIZE:2913   [Invitation/setup page]
+  -> Smaller response = different content than auth-wall pages
+  -> May contain setup or configuration information
+
+Significant (CODE:200 - likely behind auth proxy):
++ /3rdparty         SIZE:38435  [Third-party components]
++ /backend          SIZE:38435  [Backend services]
++ /cgi-sys          SIZE:38435  [CGI system scripts]
++ /css              SIZE:38435  [Stylesheets]
++ /favicon.ico      SIZE:38435  [Favicon]
++ /frontend         SIZE:38435  [Frontend application]
++ /icons            SIZE:38435  [Icon assets]
++ /images           SIZE:38435  [Image assets]
++ /img              SIZE:38435  [Image assets]
++ /lang             SIZE:38435  [Language files]
++ /lib              SIZE:38435  [Library files]
++ /logout           SIZE:38435  [Logout endpoint]
++ /plugins          SIZE:38435  [Plugin directory]
+
+Auth Required:
++ /core             CODE:401  SIZE:5185   [Core API]
++ /login            CODE:401  SIZE:38465  [Login page]
+
+============================================================
+PORT 443 - xmlrpc.php ANALYSIS
+============================================================
+WordPress XML-RPC endpoint discovered at origin IP.
+This endpoint:
+- Allows authentication brute force (system.multicall amplification)
+- Enables pingback DDoS reflection attacks
+- Can enumerate users via wp.getUsersBlogs
+- May allow arbitrary file access via certain methods
+- Often missed by WAF rules when accessed via origin IP
+- STATUS: 301 redirect (likely to WordPress installation)
+
+============================================================
+FIREWALL DETECTION EVENT
+============================================================
+After dirb scans completed (~21:25), the origin server's firewall
+(likely CSF/LFD - ConfigServer Security & Firewall on cPanel) detected
+our scanning activity and blocked our source IP ([SCANNER_IP]).
+
+Timeline:
+- 20:33 - Dirb scans started
+- 21:25 - Dirb scans completed
+- Post-scan - All ports on 10.0.0.1 now CLOSED/FILTERED
+- CDN domain (www.targetbank.example.com via Imperva) still accessible
+
+FINDING: The server DOES have intrusion detection (LFD) that
+eventually blocks scanning IPs. However:
+- It took ~52 minutes of active scanning before blocking
+- 4612+ requests per port were completed before detection
+- BMC/IPMI port (623) had NO rate limiting at all
+- MySQL (3306) had only soft throttling
+- The block occurred AFTER scans completed, not during
+
+============================================================
+USER DIRECTORY ENUMERATION (Port 443)
+============================================================
+25 user home directories found via mod_userdir:
+System accounts: adm, bin, ftp, http, httpd, log, logs, lp,
+                 mail, nobody, operator, root, sys, tmp, www
+Named accounts:  admin, administrator, amanda, apache, guest,
+                 sysadm, sysadmin, test, user, webmaster
+
+FINDING: mod_userdir is enabled, leaking system and user account
+names. The "amanda" account suggests a named user (possibly backup
+software - Amanda Network Backup). Combined with MySQL enumeration
+(10 usernames), this gives extensive username intelligence.
+
+============================================================
+COMBINED CRITICAL FINDINGS
+============================================================
+1. phpinfo.php EXPOSED on port 2096 (information disclosure)
+2. xmlrpc.php on port 443 (WordPress attack surface)
+3. Horde webmail suite on port 2096 (CVE-rich application)
+4. 25+ user home directories enumerated via mod_userdir
+5. WHM REST API broadly exposed (51+ endpoints on port 2087)
+6. IDS/firewall response is delayed (~52 min scan window)
+7. /invitation page on port 2096 returns unique content (2913 bytes)

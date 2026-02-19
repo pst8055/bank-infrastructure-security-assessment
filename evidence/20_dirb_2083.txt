@@ -1,0 +1,39 @@
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/20_dirb_2083.txt
+START_TIME: Thu Feb 12 20:27:48 2026
+URL_BASE: https://10.0.0.1:2083/
+WORDLIST_FILES: /usr/share/wordlists/dirb/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+
+(!) FATAL: Error opening wordlist file: /usr/share/wordlists/dirb/common.txt
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/20_dirb_2083.txt
+START_TIME: Thu Feb 12 20:33:55 2026
+URL_BASE: https://10.0.0.1:2083/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+GENERATED WORDS: 4612
+
+---- Scanning URL: https://10.0.0.1:2083/ ----
+
+-----------------
+END_TIME: Thu Feb 12 20:58:19 2026
+DOWNLOADED: 4612 - FOUND: 0

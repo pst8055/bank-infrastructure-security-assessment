@@ -1,0 +1,47 @@
+============================================================
+EVIDENCE 10: SSL CERTIFICATE DETAILS
+Date: 2026-02-12 12:06:20 UTC
+============================================================
+
+=== Mail Server (Port 465) ===
+        Issuer: C=US, O=Let's Encrypt, CN=R13
+        Validity
+            Not Before: Feb 12 04:05:44 2026 GMT
+            Not After : May 13 04:05:43 2026 GMT
+        Subject: CN=*.targetbank.example.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+--
+                DNS:*.targetbank.example.com, DNS:targetbank.example.com
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+
+=== WHM (Port 2087) ===
+        Issuer: C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA
+        Validity
+            Not Before: May 15 00:00:00 2025 GMT
+            Not After : May 15 23:59:59 2026 GMT
+        Subject: CN=*.hostingmsp.example.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+--
+                DNS:*.hostingmsp.example.com, DNS:hostingmsp.example.com
+            CT Precertificate SCTs: 
+                Signed Certificate Timestamp:
+
+=== Main Website (Port 443) ===
+        Issuer: C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV TLS CA 2025 Q4
+        Validity
+            Not Before: Dec 28 01:30:16 2025 GMT
+            Not After : Jun 26 01:30:16 2026 GMT
+        Subject: CN=imperva.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+--
+                DNS:targetbank.example.com, DNS:www.targetbank.example.com, DNS:imperva.com
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+
+[FINDING] Mail cert: *.targetbank.example.com (Let's Encrypt)
+[FINDING] WHM cert: *.hostingmsp.example.com (Sectigo) - confirms [HOSTING_MSP] ownership
+[FINDING] Website cert: imperva.com SAN - confirms Imperva WAF

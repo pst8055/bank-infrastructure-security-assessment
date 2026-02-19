@@ -1,0 +1,34 @@
+============================================================
+EVIDENCE 03: EMAIL SECURITY RECORDS
+Date: 2026-02-12 12:02:28 UTC
+============================================================
+
+=== TARGET BANK ===
+--- Command: dig _dmarc.targetbank.example.com TXT +short ---
+"v=DMARC1;p=quarantine;sp=quarantine;pct=5;rua=mailto:admin@targetbank.example.com;"
+
+--- Command: dig targetbank.example.com TXT +short ---
+"globalsign-domain-verification=[REDACTED]"
+"v=spf1 +a +mx +ip4:10.0.0.1 +ip4:10.0.0.9 +ip4:10.0.0.10 -all"
+"[REDACTED]"
+"google-site-verification=[REDACTED]"
+
+--- Command: dig default._domainkey.targetbank.example.com TXT +short ---
+"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAumjqrw0t31qY6r9mhHohPNg+enUjpgieJz21J7Rx2qvab39PYWCw0bvpv2NFrqvDOJv2o+x+BZ/mQctK4poP/6SQQGxX+s9VpWMCDhhduI/0bgWSzbg3nt/M8ztrd0xQqROMQksqB+1TCORIfG7lATlXZ0agVFGYjngQ/g5PqovVe3hRa0OMlHo+oZMENK9kn" "dLwZVOsLGq349j4IYNfYGYQyfE5RRDlz+rV8wUz48aTw0pRk9wZFc72PnMrSBqDbaolc+npyf9hRmRsau14B9jSiqF8oT26MPptO4VV9TmdgcyH+BtgO7jt2HIj7T1BPo2OfqK/drKFq98dwPmQ4QIDAQAB;"
+
+=== [CO-HOSTED_BANK_1] ===
+--- Command: dig _dmarc.[cohosted1].example.com TXT +short ---
+"v=DMARC1; p=none; sp=none; rf=afrf; pct=100; ri=86400"
+
+--- Command: dig [cohosted1].example.com TXT +short ---
+"MS=[REDACTED]"
+"google-site-verification=[REDACTED]"
+"v=spf1 ip4:10.0.0.1 +mx +a +ip4:10.0.0.11 +ip4:10.0.0.12 -all"
+
+=== [CO-HOSTED_BANK_2] ===
+--- Command: dig _dmarc.[cohosted2].example.com TXT +short ---
+"v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:[REDACTED]@mxtoolbox.dmarc-report.com,mailto:[REDACTED];ruf=mailto:[REDACTED]@forensics.dmarc-report.com"
+
+[FINDING] Target Bank DMARC: pct=5 (only 5% enforcement)
+[FINDING] [CO-HOSTED_BANK_1] DMARC: p=none (zero enforcement)
+[FINDING] [CO-HOSTED_BANK_2] DMARC: p=reject; pct=100 (properly configured)

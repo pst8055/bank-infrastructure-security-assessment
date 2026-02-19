@@ -1,0 +1,103 @@
+============================================================
+EVIDENCE 17: ABSENCE OF RATE LIMITING / ACCOUNT LOCKOUT
+Date: 2026-02-12
+============================================================
+
+--- BMC WEB LOGIN (10.0.0.5:443) ---
+Test: 20 consecutive failed logins with deliberate wrong credentials
+Result: ALL returned HTTP 200, no blocking, no delay
+
+  Attempt  1: HTTP 200 | 381 bytes | 2.85s
+  Attempt  5: HTTP 200 | 381 bytes | 1.72s
+  Attempt 10: HTTP 200 | 381 bytes | 2.73s
+  Attempt 15: HTTP 200 | 381 bytes | 1.72s
+  Attempt 20: HTTP 200 | 381 bytes | 1.72s
+
+Full brute force: 664 attempts over 17.4 minutes
+  - Periodic connection drops every ~120 attempts
+  - BMC recovers within 50 seconds
+  - No permanent lockout, no CAPTCHA, no IP ban
+  - No progressive delay
+
+[CRITICAL] BMC web login has NO rate limiting
+[CRITICAL] BMC web login has NO account lockout
+[CRITICAL] An attacker can attempt unlimited passwords
+
+--- MySQL / MariaDB (10.0.0.1:3306) ---
+Test 1 (nmap mysql-brute): 456 attempts in 3263 seconds
+  - Throttled to 1.7 attempts/sec
+  - Eventually blocked: "service seems to have failed or is heavily firewalled"
+  - Connection resumed after brief pause
+
+Test 2 (custom script): 168 attempts in 500 seconds
+  - Rate: ~0.34 attempts/sec (self-throttled)
+  - ZERO blocks, ZERO timeouts, ZERO connection resets
+  - All 168 attempts completed without interruption
+
+[HIGH] MySQL has soft throttling (~1.7 tps max) but NO hard lockout
+[HIGH] At 1.7 tps, attacker can try ~6,120 passwords per hour
+[HIGH] No account lockout after unlimited failed attempts
+[HIGH] 10 valid usernames enumerable (nmap mysql-enum)
+[HIGH] Combined: attacker with 10 usernames + rockyou.txt =
+       6,120 attempts/hour x 24 hours = ~146,880 attempts/day
+       Rockyou top 10,000 covered in < 2 hours per username
+
+--- WHM / cPanel (10.0.0.1:2087) ---
+Not tested for rate limiting in this session.
+Recommended: Test with hydra against WHM login form.
+
+--- FTP Pure-FTPd (10.0.0.1:21) ---
+Not tested for rate limiting in this session.
+Recommended: Test with hydra against FTP.
+
+--- IMAP Dovecot (10.0.0.1:993) ---
+Not tested for rate limiting in this session.
+Recommended: Test with hydra against IMAP.
+
+============================================================
+RISK ASSESSMENT
+============================================================
+
+The absence of rate limiting and account lockout across multiple
+services means:
+
+1. BRUTE FORCE IS VIABLE
+   - BMC: unlimited attempts, ~35/min = 50,400/day
+   - MySQL: soft throttle, ~2,100/hr = 50,400/day
+   - Combined with 10 known MySQL usernames, a determined
+     attacker can exhaust common password lists within days
+
+2. CREDENTIAL STUFFING IS VIABLE
+   - If bank employee credentials appear in any data breach,
+     they can be tested against MySQL, cPanel, FTP, IMAP,
+     and BMC without any lockout protection
+
+3. NO DETECTION MECHANISM EVIDENT
+   - No CAPTCHA on any service
+   - No IP-based blocking observed
+   - No progressive delay observed
+   - No account lockout after hundreds of failed attempts
+   - No evidence of fail2ban, CSF, or similar IDS/IPS
+
+4. MULTI-SERVICE AMPLIFICATION
+   - Same password can be tested across 6+ services
+   - One credential valid on one service likely works on others
+   - No cross-service lockout (MySQL failures don't block BMC)
+
+============================================================
+RECOMMENDATION
+============================================================
+
+IMMEDIATE:
+  - Implement fail2ban or CSF on all services
+  - Configure account lockout (lock after 5 failed attempts)
+  - Add progressive delay (double wait time on each failure)
+  - Restrict MySQL (3306) to localhost or VPN only
+  - Restrict IPMI/BMC to management VLAN only
+  - Add CAPTCHA to BMC and cPanel web logins
+
+LONG-TERM:
+  - Implement 2FA/MFA on all management interfaces
+  - Deploy WAF/IPS in front of all services (not just web)
+  - Monitor and alert on brute force patterns
+  - Regular password policy enforcement

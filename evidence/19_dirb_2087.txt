@@ -1,0 +1,107 @@
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/19_dirb_2087.txt
+START_TIME: Thu Feb 12 20:27:48 2026
+URL_BASE: https://10.0.0.1:2087/
+WORDLIST_FILES: /usr/share/wordlists/dirb/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+
+(!) FATAL: Error opening wordlist file: /usr/share/wordlists/dirb/common.txt
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+OUTPUT_FILE: evidence/19_dirb_2087.txt
+START_TIME: Thu Feb 12 20:33:55 2026
+URL_BASE: https://10.0.0.1:2087/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+OPTION: Not Recursive
+OPTION: Silent Mode
+
+-----------------
+
+GENERATED WORDS: 4612
+
+---- Scanning URL: https://10.0.0.1:2087/ ----
++ https://10.0.0.1:2087/3rdparty (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/addons (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/backend (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/cgi (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/core (CODE:401|SIZE:5182)
++ https://10.0.0.1:2087/css (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/favicon.ico (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/icons (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/images (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/img (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/invitation (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/js (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/libraries (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/login (CODE:401|SIZE:38435)
++ https://10.0.0.1:2087/logout (CODE:200|SIZE:38405)
++ https://10.0.0.1:2087/posts (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/posttocar (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/power (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/power_user (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pp (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/ppc (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/ppcredir (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/ppt (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pr (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pr0n (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pre (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/preferences (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/preload (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/premiere (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/premium (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/prepaid (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/prepare (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/presentation (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/presentations (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/preserve (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/press (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/Press (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/press_releases (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/presse (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pressreleases (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pressroom (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/prev (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/preview (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/previews (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/previous (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/price (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pricelist (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/prices (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/pricing (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/print (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/print_order (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printable (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printarticle (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printenv (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printer (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printers (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printmail (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printpdf (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printthread (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/printview (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/priv (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/privacy (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/Privacy (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/privacy_policy (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/privacypolicy (CODE:415|SIZE:587)
++ https://10.0.0.1:2087/privacy-policy (CODE:415|SIZE:587)
+(!) WARNING: All responses for this directory seem to be CODE = 403.
+    (Use mode '-w' if you want to scan it anyway)
+
+-----------------
+END_TIME: Thu Feb 12 21:25:43 2026
+DOWNLOADED: 3215 - FOUND: 66

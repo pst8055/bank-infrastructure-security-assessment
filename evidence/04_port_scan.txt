@@ -1,0 +1,24 @@
+============================================================
+EVIDENCE 04: TCP PORT SCAN - 10.0.0.1
+Date: 2026-02-12 12:02:48 UTC
+Method: TCP connect scan (bash /dev/tcp)
+============================================================
+
+OPEN: 21 (310ms)
+OPEN: 25 (321ms)
+OPEN: 80 (329ms)
+OPEN: 143 (313ms)
+OPEN: 443 (325ms)
+OPEN: 465 (311ms)
+OPEN: 587 (325ms)
+OPEN: 993 (311ms)
+OPEN: 995 (313ms)
+OPEN: 2082 (320ms)
+OPEN: 2083 (330ms)
+OPEN: 2086 (319ms)
+OPEN: 2087 (1349ms)
+OPEN: 2095 (330ms)
+OPEN: 2096 (344ms)
+OPEN: 3306 (331ms)
+
+[FINDING] 16 TCP ports confirmed open including 3306 (MySQL) and 2087 (WHM)

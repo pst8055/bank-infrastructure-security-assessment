@@ -1,0 +1,11 @@
+============================================================
+EVIDENCE 08: IMAP SERVICE BANNER
+Date: 2026-02-12 12:05:39 UTC
+Method: Python SSL socket connection to port 993
+Target: 10.0.0.1:993
+============================================================
+
+IMAPS Banner: * OK [CAPABILITY IMAP4rev1 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ AUTH=PLAIN AUTH=LOGIN] Dovecot ready.
+
+[FINDING] Dovecot IMAP server with PLAIN/LOGIN auth methods
+[FINDING] IMAP cleartext (port 143) also open - allows credential sniffing

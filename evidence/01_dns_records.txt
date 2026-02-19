@@ -1,0 +1,40 @@
+============================================================
+EVIDENCE 01: DNS RECORDS
+Date: 2026-02-12 12:02:17 UTC
+============================================================
+
+--- Command: dig targetbank.example.com A +noall +answer ---
+targetbank.example.com.	60	IN	A	10.0.2.2
+targetbank.example.com.	60	IN	A	10.0.2.1
+
+--- Command: dig targetbank.example.com MX +noall +answer ---
+targetbank.example.com.	60	IN	MX	10 mail.targetbank.example.com.
+
+--- Command: dig mail.targetbank.example.com A +noall +answer ---
+mail.targetbank.example.com.	60	IN	A	10.0.0.1
+
+--- Command: dig [cohosted1].example.com A +noall +answer ---
+[cohosted1].example.com.	13352	IN	A	10.0.0.1
+
+--- Command: dig [cohosted1].example.com MX +noall +answer ---
+[cohosted1].example.com.	14400	IN	MX	0 [cohosted1].example.com.
+
+--- Command: dig [cohosted2].example.com A +noall +answer ---
+[cohosted2].example.com.		14400	IN	A	10.0.0.1
+
+--- Command: dig [cohosted2].example.com MX +noall +answer ---
+[cohosted2].example.com.		14400	IN	MX	0 mx.[cohosted2].example.com.
+
+--- Command: dig targetbank.example.com NS +noall +answer ---
+targetbank.example.com.	21600	IN	NS	ns1.vps.hostingmsp.example.com.
+targetbank.example.com.	21600	IN	NS	ns2.vps.hostingmsp.example.com.
+
+--- Command: dig [cohosted1].example.com NS +noall +answer ---
+[cohosted1].example.com.	21600	IN	NS	ns2.vps.hostingmsp.example.com.
+[cohosted1].example.com.	21600	IN	NS	ns1.vps.hostingmsp.example.com.
+
+--- Command: dig [cohosted2].example.com NS +noall +answer ---
+[cohosted2].example.com.		21600	IN	NS	ns1.vps.hostingmsp.example.com.
+[cohosted2].example.com.		21600	IN	NS	ns2.vps.hostingmsp.example.com.
+
+[CONCLUSION] All three banks resolve to 10.0.0.1 and use ns1/ns2.vps.hostingmsp.example.com

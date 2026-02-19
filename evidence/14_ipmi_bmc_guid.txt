@@ -1,0 +1,85 @@
+============================================================
+EVIDENCE 14: IPMI/BMC SYSTEM GUID & HARDWARE IDENTIFICATION
+Target: 10.0.0.5 (IPMI/BMC)
+Date: 2026-02-12 12:57 UTC
+============================================================
+
+--- IPMI Version Detection (nmap) ---
+PORT    STATE SERVICE
+623/udp open  asf-rmcp
+| ipmi-version:
+|   Version: IPMI-2.0
+|   UserAuth: password, md5, md2
+|   PassAuth: auth_msg, auth_user, non_null_user
+|   Level: 1.5, 2.0
+|   OEMID: 21317
+
+--- BMC SSL Certificate ---
+subject=C=US, ST=California, O=Super Micro Computer, OU=Software, CN=IPMI
+issuer=C=US, ST=California, O=Super Micro Computer, OU=Software, CN=IPMI
+notBefore=Jul 25 00:00:00 2025 GMT
+notAfter=Jul 25 00:00:00 2028 GMT
+
+--- BMC Web Interface ---
+HTTP/1.1 200 OK (HTTPS on port 443)
+HTML META: "ATEN International Co Ltd." (Supermicro BMC OEM vendor)
+Login form: /cgi/login.cgi
+Logo: 202x45 GIF (Supermicro branding)
+
+--- BMC System GUID (Extracted WITHOUT Authentication) ---
+Command: IPMI Get System GUID (NetFn=App, Cmd=0x37)
+Auth type: None (no credentials required)
+
+Raw response (38 bytes):
+0600ff0700000000000000000018811c6320083700[REDACTED_GUID]70
+
+Completion code: 0x00 (Success)
+
+SYSTEM GUID:     [REDACTED_GUID]
+SYSTEM UUID:     [REDACTED_GUID]
+BMC MAC ADDRESS: [REDACTED_MAC]
+MAC OUI VENDOR:  Super Micro Computer, Inc. (IEEE OUI: ac:1f:6b)
+BOARD IDENTIFIER: 3101MS (ASCII decode of GUID bytes 0-5)
+
+[FINDING] GUID is factory-burned into Supermicro BMC EEPROM
+[FINDING] Uniquely identifies this physical motherboard
+[FINDING] Persistent across OS reinstalls and firmware updates
+[FINDING] Retrieved without any authentication
+
+--- Channel Authentication Capabilities ---
+Channel 0x01: AuthTypes=0x96 None=no MD2=YES MD5=YES Pwd=YES
+  Anonymous login: YES, Null user: YES, Non-null user: no
+Channel 0x0e: AuthTypes=0x96 None=no MD2=YES MD5=YES Pwd=YES
+  Anonymous login: YES, Null user: YES, Non-null user: no
+Channel 0x00: AuthTypes=0x96 None=no MD2=YES MD5=YES Pwd=YES
+  Anonymous login: YES, Null user: YES, Non-null user: no
+
+[CRITICAL] Anonymous login ENABLED on ALL channels
+[CRITICAL] Null user login ENABLED on ALL channels
+[CRITICAL] MD2 authentication ENABLED (cryptographically broken since 2004)
+
+--- ASF Presence Ping ---
+Response: 0600ff06000011be40000010000011be000000008100000000000000
+IANA Enterprise: 0x000011be (4542 = ASF standard)
+
+--- Shodan InternetDB Corroboration ---
+{"cpes":["cpe:/o:linux:linux_kernel"],
+ "hostnames":["[REDACTED].static.[datacenter].com"],
+ "ip":"10.0.0.5",
+ "ports":[22,80,443,623],
+ "tags":["self-signed"],
+ "vulns":[]}
+
+--- Infrastructure Proof Chain ---
+1. DNS: targetbank.example.com, [cohosted1].example.com, [cohosted2].example.com -> 10.0.0.1
+2. IPMI BMC at 10.0.0.5 in same /29 (10.0.0.0/29)
+3. BMC GUID contains MAC ac:1f:6b = Supermicro (IEEE registered)
+4. BMC SSL cert: O=Super Micro Computer, CN=IPMI
+5. BMC web UI: ATEN International (Supermicro's BMC firmware vendor)
+6. Single /29 allocation to [HOSTING_MSP] via [DATACENTER]
+7. Only ONE IPMI endpoint in entire /29 = ONE physical server
+
+CONCLUSION: All three banks operate on a single Supermicro physical
+motherboard with BMC GUID [REDACTED_GUID],
+managed by a publicly accessible IPMI interface with anonymous
+login enabled.

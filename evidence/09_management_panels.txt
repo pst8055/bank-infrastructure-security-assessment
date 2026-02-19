@@ -1,0 +1,65 @@
+============================================================
+EVIDENCE 09: MANAGEMENT PANEL EXPOSURE
+Date: 2026-02-12 12:05:52 UTC
+Method: HTTP requests via curl
+============================================================
+
+=== WHM (Port 2087) ===
+--- Command: curl -sk -D - -o /dev/null https://10.0.0.1:2087/ ---
+HTTP/1.1 200 OK
+Connection: close
+Content-Type: text/html; charset="utf-8"
+Date: Thu, 12 Feb 2026 12:05:56 GMT
+Cache-Control: no-cache, no-store, must-revalidate, private
+Pragma: no-cache
+Set-Cookie: whostmgrrelogin=no; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=2087; secure
+Set-Cookie: whostmgrsession=%3aaKf7H3oWyJ0zkF_B%2c12ea8f69a752f799b8618749a11dea6b; HttpOnly; path=/; port=2087; secure
+Set-Cookie: roundcube_sessid=expired; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=2087; secure
+Set-Cookie: roundcube_sessauth=expired; HttpOnly; domain=10.0.0.1; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=2087; secure
+Set-Cookie: PPA_ID=expired; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=2087; secure
+Content-Length: 38405
+
+
+
+=== cPanel (Port 2083) ===
+--- Command: curl -sk -D - -o /dev/null https://10.0.0.1:2083/ ---
+HTTP/2 415 
+server: openresty/1.27.1.1
+date: Thu, 12 Feb 2026 12:06:00 GMT
+content-type: text/html
+content-length: 185
+
+
+
+=== Webmail ===
+--- Command: curl -sk -D - -o /dev/null https://webmail.targetbank.example.com/ ---
+HTTP/2 200 
+content-type: text/html; charset="utf-8"
+cache-control: no-cache, no-store, must-revalidate, private
+pragma: no-cache
+set-cookie: webmailrelogin=no; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=443; secure
+set-cookie: webmailsession=%3acnsRAq8PWB1OwYUW%2ca7d3fc7a07c2292995dbc15b1a877ef7; HttpOnly; path=/; port=443; secure
+set-cookie: roundcube_sessid=expired; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=443; secure
+set-cookie: roundcube_sessauth=expired; HttpOnly; domain=webmail.targetbank.example.com; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=443; secure
+set-cookie: PPA_ID=expired; HttpOnly; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=443; secure
+set-cookie: roundcube_cookies=enabled; HttpOnly; expires=Fri, 12-Feb-2027 12:06:01 GMT; path=/; port=443; secure
+date: Thu, 12 Feb 2026 12:06:01 GMT
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000, h3-Q050=":443"; ma=2592000, h3-Q046=":443"; ma=2592000, h3-Q043=":443"; ma=2592000, quic=":443"; ma=2592000; v="43,46"
+
+
+
+=== Portal (Admin Panel) ===
+--- Command: curl -sk https://portal.targetbank.example.com/ | grep title ---
+Title: ADB Website Management
+
+
+=== phpMyAdmin via WHM ===
+--- Command: curl -sk -o /dev/null -w '%{http_code}' https://10.0.0.1:2087/3rdparty/phpMyAdmin/ ---
+HTTP Status: 200
+
+[FINDING] WHM root management panel publicly accessible on port 2087
+[FINDING] cPanel hosting panel accessible on port 2083
+[FINDING] Roundcube webmail login page publicly accessible
+[FINDING] 'ADB Website Management' admin portal publicly accessible
+[FINDING] phpMyAdmin returns HTTP 200 via WHM path

@@ -1,0 +1,29 @@
+============================================================
+EVIDENCE 11: SUBDOMAIN ENUMERATION
+Date: 2026-02-12 12:06:41 UTC
+Method: DNS A record resolution
+============================================================
+
+=== TARGET BANK (targetbank.example.com) ===
+  FOUND: mail.targetbank.example.com -> 10.0.0.1
+  FOUND: webmail.targetbank.example.com -> 10.0.0.1
+  FOUND: portal.targetbank.example.com -> 10.0.0.1
+  FOUND: api.targetbank.example.com -> 10.0.0.1
+  FOUND: test.targetbank.example.com -> 10.0.0.1
+  FOUND: cpanel.targetbank.example.com -> 10.0.0.1
+  FOUND: ftp.targetbank.example.com -> 10.0.0.1
+
+=== [CO-HOSTED_BANK_1] ([cohosted1].example.com) ===
+  FOUND: mail.[cohosted1].example.com -> 10.0.0.1
+  FOUND: webmail.[cohosted1].example.com -> 10.0.0.1
+  FOUND: test.[cohosted1].example.com -> 10.0.0.1
+  FOUND: cpanel.[cohosted1].example.com -> ;; communications error to 8.8.8.8#53: timed out
+  FOUND: ftp.[cohosted1].example.com -> 10.0.0.1
+
+=== [CO-HOSTED_BANK_2] ([cohosted2].example.com) ===
+  FOUND: mail.[cohosted2].example.com -> [cohosted2].example.com.
+  FOUND: webmail.[cohosted2].example.com -> 10.0.0.1
+  FOUND: api.[cohosted2].example.com -> 10.0.1.1
+  FOUND: cpanel.[cohosted2].example.com -> 10.0.0.1
+  FOUND: ftp.[cohosted2].example.com -> 10.0.0.1
+  FOUND: remote.[cohosted2].example.com -> ;; communications error to 8.8.8.8#53: timed out

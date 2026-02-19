@@ -1,0 +1,24 @@
+============================================================
+EVIDENCE 06: MYSQL/MARIADB HANDSHAKE FROM PUBLIC INTERNET
+Date: 2026-02-12 12:05:03 UTC
+Method: Python socket TCP connection to port 3306
+Target: 10.0.0.1:3306
+============================================================
+
+MySQL Protocol Version: 10
+Server Version: 5.5.5-10.6.24-MariaDB-cll-lve
+Connection ID: 210155
+Character Set ID: 8
+Handshake Size: 101 bytes
+Auth Plugin: mysql_native_password
+
+Raw Handshake (hex):
+610000000a352e352e352d31302e362e32342d4d6172696144422d636c6c2d6c766500eb3403006a6f6f617447466500fef7080200ff81150000000000001d0000004d324f772d737e426d7c4a3a006d7973716c5f6e61746976655f70617373776f726400
+
+Raw Handshake (partial ASCII):
+a....5.5.5-10.6.24-MariaDB-cll-lve..4..jooatGFe...................M2Ow-s~Bm|J:.mysql_native_password.
+
+[FINDING] MariaDB 10.6.24 accepts TCP handshake from arbitrary internet IPs
+[FINDING] Auth method: mysql_native_password (susceptible to offline hash cracking)
+[FINDING] Connection ID 210155 indicates active production database
+[FINDING] cll-lve suffix confirms CloudLinux/cPanel hosting environment

@@ -1,0 +1,24 @@
+============================================================
+EVIDENCE 12: SHODAN INTERNETDB DATA
+Date: 2026-02-12 12:07:06 UTC
+Method: Shodan InternetDB API (https://internetdb.shodan.io/)
+============================================================
+
+--- IP: 10.0.0.1 ---
+{"cpes":["cpe:/a:openresty:openresty:1.27.1.1","cpe:/a:openresty:lua-nginx-module:1.27.1.1","cpe:/a:f5:nginx","cpe:/a:exim:exim:4.99.1"],"hostnames":["vps.hostingmsp.example.com","hostingmsp.example.com","[cohosted1].example.com"],"ip":"10.0.0.1","ports":[80,443,465,995,2082,2083,2087,2095,52230],"tags":[],"vulns":[]}
+
+--- IP: 10.0.0.2 ---
+{"cpes":["cpe:/a:openresty:openresty:1.27.1.1","cpe:/a:openresty:lua-nginx-module:1.27.1.1","cpe:/a:f5:nginx"],"hostnames":["ns1.vps.hostingmsp.example.com"],"ip":"10.0.0.2","ports":[80,443,2082,2083,2086,2087,2095,2096],"tags":["self-signed"],"vulns":[]}
+
+--- IP: 10.0.0.3 ---
+{"cpes":["cpe:/a:f5:nginx","cpe:/a:openresty:openresty:1.27.1.1","cpe:/a:openresty:lua-nginx-module:1.27.1.1"],"hostnames":["ns2.vps.hostingmsp.example.com","hostingmsp.example.com"],"ip":"10.0.0.3","ports":[53,80,143,443,2082,2083,2086,2087,2095,2096,52230],"tags":["starttls","self-signed"],"vulns":[]}
+
+--- IP: 10.0.0.4 ---
+{"cpes":["cpe:/a:f5:nginx","cpe:/a:openresty:openresty:1.27.1.1","cpe:/a:openresty:lua-nginx-module:1.27.1.1"],"hostnames":["[REDACTED].static.[datacenter].com"],"ip":"10.0.0.4","ports":[80,443,2082,2083,2086,2087,2095,2096],"tags":["self-signed"],"vulns":[]}
+
+--- IP: 10.0.0.5 ---
+{"cpes":["cpe:/o:linux:linux_kernel"],"hostnames":["[REDACTED].static.[datacenter].com"],"ip":"10.0.0.5","ports":[22,80,443,623],"tags":["self-signed"],"vulns":[]}
+
+[FINDING] .186: Banks mail server with Exim, [cohosted1].example.com co-hosted
+[FINDING] .187-.189: All have WHM/cPanel exposed
+[FINDING] .190: SSH + IPMI (623) - hardware management interface
